@@ -2,7 +2,9 @@
 #include "tokenizer.h"
 
 Cpu::Cpu(const std::string& cpu_path) : cpu_path(cpu_path){
-    
+    std::ifstream cpuFile(cpu_path);
+    std::string err_msg = "Failed to open "+cpu_path;
+    if(!cpuFile.is_open()) throw std::runtime_error(err_msg);
     //std::cout << "File read successfully ..\n";
 }
 Cpu::~Cpu(){}
@@ -49,12 +51,11 @@ double Cpu::get_cpu_usage(const CpuData& cpu_data_initial,const CpuData& cpu_dat
     return (double) (del_total - del_idle) / del_total;
 }
 
-// monitoring loop
-void Cpu::monitor(int interval_ms){
+// read usage loop
+double Cpu::read_usage(int interval_ms){
     CpuData prev = snapshot_cpu();
     std::this_thread::sleep_for(std::chrono::milliseconds(interval_ms));
     CpuData curr = snapshot_cpu();
-
     double usage = get_cpu_usage(prev,curr) * 100;
-    std::cout << " Cpu Usage: "<< usage <<"% \n";
+    return usage;
 }

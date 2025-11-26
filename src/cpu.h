@@ -17,6 +17,6 @@ class Cpu{
         double get_cpu_usage(const CpuData& cpu_data_initial,const CpuData& cpu_data_final);
     public:
         Cpu(const std::string& cpu_path);
-        void monitor(int interval_ms);
+        double read_usage(int interval_ms);
         ~Cpu();
 };
