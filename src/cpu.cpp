@@ -38,7 +38,7 @@ CpuData Cpu::snapshot_cpu(){
     return current_data;
 }
 // calculate ratio
-double Cpu::get_cpu_usage(const CpuData& cpu_data_initial,const CpuData& cpu_data_final){
+float Cpu::get_cpu_usage(const CpuData& cpu_data_initial,const CpuData& cpu_data_final){
     long long initial_idle = cpu_data_initial.idle + cpu_data_initial.iowait;
     long long final_idle = cpu_data_final.idle + cpu_data_final.iowait;
 
@@ -48,14 +48,18 @@ double Cpu::get_cpu_usage(const CpuData& cpu_data_initial,const CpuData& cpu_dat
     long long del_idle = final_idle - initial_idle;
     long long del_total = final_total - initial_total;
 
-    return (double) (del_total - del_idle) / del_total;
+    return (float) (del_total - del_idle) / del_total;
 }
 
 // read usage loop
-double Cpu::read_usage(int interval_ms){
-    CpuData prev = snapshot_cpu();
-    std::this_thread::sleep_for(std::chrono::milliseconds(interval_ms));
+float Cpu::read_usage(){
     CpuData curr = snapshot_cpu();
-    double usage = get_cpu_usage(prev,curr) * 100;
+    if(!has_last){
+        last_snapshot = curr;
+        has_last = true;
+        return 0.0;
+    }
+    float usage = get_cpu_usage(last_snapshot,curr) * 100.0;
+    last_snapshot = curr;
     return usage;
 }

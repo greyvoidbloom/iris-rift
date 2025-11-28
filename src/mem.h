@@ -12,5 +12,5 @@ class Ram{
         Ram(const std::string& mem_path);
         std::string get_mem_info();
         MemData parse_mem_tokens(const std::vector<std::string>& memtokens);
-        double get_mem_usage();
+        float get_mem_usage();
 };

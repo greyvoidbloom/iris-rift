@@ -29,11 +29,11 @@ MemData Ram::parse_mem_tokens(const std::vector<std::string>& memtokens){
     return memdata;
 }
 
-double Ram::get_mem_usage(){
+float Ram::get_mem_usage(){
     std::string memory_data_raw = get_mem_info();
     std::vector<std::string> memtokens = tokenize(memory_data_raw,' ');
     MemData memory_data_processed = parse_mem_tokens(memtokens);
     long long used = memory_data_processed.memTotalkB - memory_data_processed.memAvailkB;
-    return (double) used/memory_data_processed.memTotalkB * 100;
+    return (float) used/memory_data_processed.memTotalkB * 100;
 }
 
